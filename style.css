@@ -1,0 +1,55 @@
+/*** You will not need this file until Unit 3 ***/
+body {
+  background-color: #0F0E11;
+  color: #A8A29A;
+}
+
+#header-img {
+  width: 50%;
+  max-width: 500px;
+  object-fit: cover;
+}
+
+#schedule {
+  background-color: #1A1C20;
+  text-align: center;
+  padding: 5px 5px 5px 0px;
+  border: 1px solid #c9a27e;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 100px;
+  font-size: 50px;
+  color: #F2EEE8;
+}
+
+.schedule-item {
+  display: flex;
+  align-items: center;
+  gap: 55px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed #c9a27e;
+}
+
+.schedule-text {
+  width: 50%;
+  h3 {
+    font-size: xx-large;
+    color: #F2EEE8;
+  }
+  p {
+    font-size: large;
+    line-height: 1.6;
+  }
+}
+
+.schedule-image {
+ width: 50%;
+ max-width: 400px;
+ height: 400px;
+ object-fit: cover;
+}
+
+.reverse {
+  flex-direction: row-reverse;
+}

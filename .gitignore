@@ -1,0 +1,9 @@
+# Notas personales y archivos de referencia (no son parte del sitio)
+CLAUDE.md
+color-palette.png
+
+# Configuracion local de Claude Code
+.claude/
+
+# Archivos que macOS crea solo en cada carpeta
+.DS_Store
