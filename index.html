@@ -15,6 +15,8 @@
         -->
         <title>THE SUN CITY MEET</title>
         <link rel="stylesheet" href="style.css">
+        <!-- LOGO IN THE BROWER TAB --> 
+        <link rel="icon" href="./img/tscm-logo.jpg">
         
     </head>
     
@@ -34,12 +36,18 @@
         - [ ] Project 4 (REQUIRED FEATURE) 
         - [ ] Any time after
         -->
-        <img id="header-img" alt="Sunset over a border bridge in El Paso, with flags and mountains on the horizon" src="./img/bridge-sunset.jpg"/>
-        <h1>THE SUN CITY MEET</h1>
-        <h2>El Paso's Premier Auto Showcase</h2>
-        <h3>Bring your build, represent 915</h3>
-        <button type="button">Register Your Ride</button>
-        <button type="button">View Schedule</button>
+        <div class="header-img">
+          <img id="header-img" alt="Sunset over a border bridge in El Paso, with flags and mountains on the horizon" src="./img/bridge-sunset.jpg"/>
+        </div>
+        <div class="city-meet">
+          <p class="el-paso">915 Premier Auto Showcase - El Paso, TX</p>
+          <h1>THE SUN CITY MEET</h1>
+          <p class="catchphrase">Bring your build, represent 915</p>
+        </div>
+        <div class="header-button">
+          <button type="button" id="register-btn">Register Your Ride</button>
+          <button type="button" id="view-btn">View Schedule</button>
+        </div>
 
         
         <!-- about
@@ -60,16 +68,30 @@
             builds, share their passion, and celebrate automotive culture. 
             Whether you drive a classic muscle car, a tuned import, 
             a Euro build, a custom truck, or a bike, this is the place to be. 
-            Join us for a day filled with stunning rides, local music, food trucks, 
+            Join us for an evening filled with stunning rides, local music, food trucks, 
             and great community vibes.</p>
 
         <h3>What to Expect</h3>
         <h4>Where the Horsepower meets the Desert</h4>
         <ul>
             <li> <b>All Makes Welcome:</b> <i>Imports, Muscle, Euro, Trucks, and Bikes.</i></li>
-            <li> <b>Contests:</b> <i>Imports, Muscle, Euro, Trucks, and Bikes.</i></li>
+            <li> <b>Contests:</b> <i>Best Import, Best Muscle, Best Euro, Best Truck, Best Bike, Best in Show y People's Choice.</i></li>
             <li> <b>Entertainment:</b> <i>Live music, local gear shop merch, and the best local El Paso food trucks.</i></li>
         </ul>
+
+        <div id="video">
+          <iframe 
+            width="560"
+            height="315" 
+            src="https://www.youtube.com/embed/umTa4Wzkm9k?si=-fT012mnlo-TLko4" 
+            title="YouTube video player" 
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+            referrerpolicy="strict-origin-when-cross-origin" 
+            allowfullscreen>
+          </iframe>
+        </div>
+
 
         <!-- schedule
 
@@ -127,10 +149,24 @@
         <h2>Links</h2>
 
         <!-- This <a> block is one link.  Copy and paste all 6 lines to create another link. -->
-        <a class="block" href="https://www.codepath.org">
+        <a class="block" href="https://visitelpaso.com">
             <article>
-                <h3>Link title</h3>
-                <p>Link description</p>
+                <h3>Visit El Paso</h3>
+                <p>Plan your trip to the Sun City. Food, mountains, and views worth the drive.</p>
+            </article>
+        </a>
+        <a class="block" href="https://www.spottedep.com/">
+            <article>
+                <h3>Spotted: El Paso</h3>
+                <p>The borderland's biggest exotic car community. Shows, photos, and rare rides all year.
+
+</p>
+            </article>
+        </a>
+        <a class="block" href="https://elpasohog.com">
+            <article>
+                <h3>El Paso HOG Chapter</h3>
+                <p>Group rides and bike nights with El Paso's Harley Owners Group.</p>
             </article>
         </a>
             
