@@ -1,7 +1,8 @@
 /*** You will not need this file until Unit 3 ***/
 body {
-  background-color: #0F0E11;
+  background-color: #0E0F11;
   color: #A8A29A;
+  padding-top: 80px;
 }
 p {
   color:#A8A29A;
@@ -12,6 +13,95 @@ p {
 h1, h2, h3, h4{
   color: #f2eee8;
   font-family: system-ui, sans-serif;
+}
+
+button {
+  transition: transform 0.2s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+/* Navbar */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+  box-sizing: border-box;
+  padding: 0 32px;
+  background-color: #1a1c20;
+}
+
+nav ul {
+  width: 100%;
+  align-items: center;
+  display: flex;
+  gap: 32px;
+  list-style: none;
+  margin: 0;
+  padding: 18px 0;
+}
+
+nav a {
+  font-family: system-ui, sans-serif;
+  font-size: 18px;
+  text-decoration: none;
+}
+
+nav a:link,
+nav a:visited {
+  color: #f2eee8;
+}
+
+nav a:hover {
+  color: #f0a23b;
+}
+
+ #theme-button {
+  background-color: #f0a23B;
+  text-align: center;
+  font-size: 16px;
+  color: #0e0f11;
+  padding: 6px 14px;
+  margin: 1px 0;
+  border: 1px solid #f0a23B;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+nav li:last-child {
+  margin-left: auto;
+}
+
+#home,
+#about,
+#schedule,
+#links {
+  scroll-margin-top: 90px;
+}
+
+/* Header */
+.header-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.header-item:nth-of-type(1) {
+  width: 60%;
+}
+
+.header-item:nth-of-type(2) {
+  width: 40%;
+  box-sizing: border-box;
+  padding: 0 32px;
 }
 
 .header-img {
@@ -31,18 +121,18 @@ h1, h2, h3, h4{
   margin-right: auto;
 }
 
-.city-meet {
-  h1 {
-      color: #f2eee8;
-    }
-  .el-paso {
-    color: #c9a27e;
-    font-size: 15px;
-  }
-  .catchphrase {
-    color: #a8a29a;
-    font-size: 20px;
-  }
+.city-meet h1 {
+  color: #f2eee8;
+}
+
+.el-paso {
+  color: #c9a27e;
+  font-size: 15px;
+}
+
+.catchphrase {
+  color: #a8a29a;
+  font-size: 20px;
 }
 
 .button-row {
@@ -73,8 +163,8 @@ h1, h2, h3, h4{
   justify-content: center;
 }
 
-#schedule {
-  background-color: #1A1C20;
+#about {
+  background-color: #F2EEE8;
   text-align: center;
   padding: 5px 5px 5px 0px;
   border: 1px solid #c9a27e;
@@ -82,7 +172,31 @@ h1, h2, h3, h4{
   margin-right: auto;
   border-radius: 100px;
   font-size: 25px;
-  color: #F2EEE8;
+  color: #1A1C20;
+}
+
+#schedule {
+  background-color: #F2EEE8;
+  text-align: center;
+  padding: 5px 5px 5px 0px;
+  border: 1px solid #c9a27e;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 100px;
+  font-size: 25px;
+  color: #1A1C20;
+}
+
+#links {
+  background-color: #F2EEE8;
+  text-align: center;
+  padding: 5px 5px 5px 0px;
+  border: 1px solid #c9a27e;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 100px;
+  font-size: 25px;
+  color: #1A1C20;
 }
 
 .schedule-item {
@@ -96,14 +210,16 @@ h1, h2, h3, h4{
 
 .schedule-text {
   width: 50%;
-  h3 {
-    font-size: xx-large;
-    color: #F2EEE8;
-  }
-  p {
-    font-size: large;
-    line-height: 1.6;
-  }
+}
+
+.schedule-text h3 {
+  font-size: xx-large;
+  color: #F2EEE8;
+}
+
+.schedule-text p {
+  font-size: large;
+  line-height: 1.6;
 }
 
 .schedule-image {
@@ -191,4 +307,74 @@ a:active {
   background-color: transparent;
   border-color: #c9a27e;
   color: #f2eee8;
+}
+
+/*** RSVP Section ***
+  
+  Purpose:
+  - Add style rules for your website's RSVP form
+
+  When To Modify:
+  - [ ] Project 6 (REQUIRED FEATURE)
+  - [ ] Project 7 (REQUIRED FEATURE)
+  - [ ] Any time after
+***/
+
+.rsvp-container {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  width: 100%;
+  padding-bottom: 50px;
+}
+
+/* Add other rsvp-related selectors here */
+
+.rsvp-para {
+  width: 55%;
+  padding-right: 10px;
+}
+
+.rsvp-participants {
+  width: 45%;
+  padding-right: 10px;
+}
+
+/* Default light mode style */
+.light-mode {
+  background-color: #f2eee8;
+  color: #0e0f11;
+}
+
+/* Example: Different light mode style for h1 */
+.light-mode h1 {
+  color: #0e0f11;
+}
+
+/* Example: Different light mode style for visited links */
+.light-mode a:visited * {
+
+}
+
+.light-mode p,
+.light-mode h2,
+.light-mode h3,
+.light-mode h4 {
+  color: #0e0f11;
+}
+
+.light-mode #schedule,
+.light-mode #about,
+.light-mode #links {
+  background-color: #1a1c20;
+  color: #f2eee8;
+}
+
+.light-mode #view-btn {
+  color: #0e0f11;
+}
+
+.light-mode .link-button:visited,
+.light-mode .link-button:active {
+  color: #0e0f11;
 }
