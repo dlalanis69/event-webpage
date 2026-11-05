@@ -83,7 +83,8 @@ nav li:last-child {
 #home,
 #about,
 #schedule,
-#links {
+#links, 
+#rsvp {
   scroll-margin-top: 90px;
 }
 
@@ -123,16 +124,19 @@ nav li:last-child {
 
 .city-meet h1 {
   color: #f2eee8;
+  text-align: center;
 }
 
 .el-paso {
   color: #c9a27e;
   font-size: 15px;
+  text-align: center;
 }
 
 .catchphrase {
   color: #a8a29a;
   font-size: 20px;
+  text-align: center;
 }
 
 .button-row {
@@ -340,6 +344,34 @@ a:active {
   padding-right: 10px;
 }
 
+.form-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#rsvp-button {
+  background-color: #f0a23B;
+  text-align: center;
+  font-size: 15px;
+  color: #0e0f11;
+  padding: 5px 15px;
+  margin: 10px 0;
+  border: 1px solid #f0a23B;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.error {
+  border-style: solid;
+  border-width: 2px;
+
+  /* Set border-color and background */
+  border-color: red;
+  background-color: lightpink;
+}
+
+
 /* Default light mode style */
 .light-mode {
   background-color: #f2eee8;
@@ -349,11 +381,6 @@ a:active {
 /* Example: Different light mode style for h1 */
 .light-mode h1 {
   color: #0e0f11;
-}
-
-/* Example: Different light mode style for visited links */
-.light-mode a:visited * {
-
 }
 
 .light-mode p,
