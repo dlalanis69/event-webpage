@@ -373,6 +373,11 @@ nav li:nth-last-child(2) {
   scroll-margin-top: 90px;
 }
 
+/* The links are the last thing on the page: a shorter distance lets them reach the trigger line */
+.links-container.revealable {
+  --reveal-distance: 100px;
+}
+
 /*** Success Modal  ***
 
   Purpose:
