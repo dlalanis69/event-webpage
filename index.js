@@ -155,6 +155,7 @@ const reveal = () => {
 
 // Step 3: Whenever the user scrolls, check if any containers should be revealed
 window.addEventListener('scroll', reveal);
+reveal();
 
 // Stretch feature: 
 const motionButton = document.getElementById('reduce-motion'); //variable to control the Reduce motion button
