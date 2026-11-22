@@ -172,6 +172,7 @@ const reduceMotion = () => {
       let current = revealableContainers[i];
       current.classList.add('revealable');
     }
+    reveal(); 
     motionButton.innerText = 'Reduce Motion';
   }
 }
