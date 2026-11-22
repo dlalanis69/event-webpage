@@ -378,7 +378,7 @@ nav li:nth-last-child(2) {
 .modal {
   display: none;   /* modal should be hidden by default*/
   position: fixed; /* modal cannot move around the screen */
-  z-index: 2;      /* modal appears above other elements */
+  z-index: 20;      /* modal appears above other elements */
 
   /* TODO: Make the modal fill the entire screen */
   left: 0;
