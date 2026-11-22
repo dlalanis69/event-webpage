@@ -28,7 +28,8 @@
           <li><a href="#">Home</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#schedule">Schedule</a></li>
-          <li><a href="#links">Links</a></li>
+          <li><a href="#links">Links</a></li>          
+          <li><button id="reduce-motion">Reduce Motion</button></li>
           <li><button id="theme-button">Light Mode</button></li>
         </ul>
       </nav>
@@ -90,7 +91,7 @@
           <li> <b>Entertainment:</b> <i>Live music, local gear shop merch, and the best local El Paso food trucks.</i></li>
       </ul>
 
-      <div id="video">
+      <div id="video" class="revealable">
         <iframe 
           width="560"
           height="315" 
@@ -118,7 +119,7 @@
       
       <h2 id="schedule"><i>Event Schedule</i></h2>
       
-      <div class="schedule-item">
+      <div class="schedule-item revealable">
         <img class="schedule-image" alt="White McLaren supercar rolling into a parking lot as a crowd watches at dusk" src="./img/mclaren.jpg"/>
         <div class="schedule-text">
           <h3>Roll-In & Check-In (5:00 PM)</h3>
@@ -126,7 +127,7 @@
         </div>
       </div>
           
-      <div class="schedule-item reverse">
+      <div class="schedule-item reverse revealable">
         <img class="schedule-image" alt="Silver Nissan Skyline GT-R with the hood up, showing a gold engine cover" src="./img/gtr-engine.jpg"/>
         <div class="schedule-text">
           <h3>Show & Shine (6:30 PM)</h3>
@@ -134,7 +135,7 @@
         </div>
       </div>
 
-      <div class="schedule-item">
+      <div class="schedule-item revealable">
         <img class="schedule-image" alt="The lit Star on the Mountain glowing over an El Paso street at night" src="./img/mountain-star.jpg"/>
         <div class="schedule-text">
           <h3>Sunset Awards & Night Lineup (7:30 PM)</h3>
@@ -156,7 +157,7 @@
       - [ ] Project 6 (STRETCH FEATURE) 
       - [ ] Any time after
       --> 
-      <div id="rsvp">
+      <div id="rsvp" class="revealable">
           <h2>RSVP</h2>
           <div class="rsvp-container">
               <div class="rsvp-para">
@@ -188,7 +189,28 @@
             </div>      
       </div>
 
-      <!-- success modal [PLACEHOLDER] [ADDED IN UNIT 9] --> 
+      <!-- success modal
+
+        Purpose:
+        - Modal that appears when a user successfully signs up for the event
+        - Contains a personalized message and image
+
+        When To Modify:
+        - [ ] Project 9 (REQUIRED FEATURE)
+        - [ ] Project 9 (STRETCH FEATURE) 
+        - [ ] Any time after
+      --> 
+
+        <div id="success-modal" class="modal">
+            <div class="modal-container">
+                <div class="modal-item">
+                    <p id="modal-text">🌅 Locked in! See you at The Sun City Meet when the sun drops down. Roll in by 5:00 PM and represent 915.</p>
+                </div>
+                <div class="modal-item">
+                    <img src="./img/car-meet.gif" alt="Gif of a car wheel">
+                </div>
+            </div>
+        </div>
 
       <!-- links
 
@@ -201,7 +223,7 @@
       - [ ] Any time between / after
       --> 
       <h2 id="links">Links</h2>
-      <div class="links-container">
+      <div class="links-container revealable">
         <!-- This <a> block is one link.  Copy and paste all 6 lines to create another link. -->
         <article class="block">
           <p class="link-p">Plan your trip to the Sun City. Food, mountains, and views worth the drive.</p>

@@ -45,18 +45,15 @@ themeButton.addEventListener('click', toggleLightMode);
 const rsvpButton = document.getElementById('rsvp-button');
 let count = 3;
 
-const addParticipant = (event) => {
+const addParticipant = (person) => {
   // Step 2: Write your code to manipulate the DOM here
-  let name = document.getElementById('name').value;
-  let ride = document.getElementById('ride').value;
-  const text = document.createElement('p');
-  text.textContent = `🛞 ${name} is rolling with a ${ride}.`;
+  const newParticipant = document.createElement('p');
+  newParticipant.textContent = `🛞 ${person.name} is rolling with a ${person.ride}.`;
   const div = document.querySelector('.rsvp-participants');
   const counterText = document.getElementById('counter');
-  div.insertBefore(text, counterText);
+  div.insertBefore(newParticipant, counterText);
   count += 1;
   counterText.textContent =  `🔥 ${count} drivers have RSVP'd to this event!`;
-  event.preventDefault();
 }
 
 // Step 3: Add a click event listener to the submit RSVP button here
@@ -93,6 +90,12 @@ const validateForm = (event) => {
   let containsErrors = false;
 
   var rsvpInputs = document.getElementById("rsvp-form").elements;
+
+  let person = {
+    name: rsvpInputs[0].value,
+    email: rsvpInputs[1].value,
+    ride: rsvpInputs[2].value
+  }
   // TODO: Loop through all inputs
   for (let i = 0; i < rsvpInputs.length; i++){
     // TODO: Inside loop, validate the value of each input
@@ -105,7 +108,8 @@ const validateForm = (event) => {
   }
   // TODO: If no errors, call addParticipant() and clear fields
   if (containsErrors == false){
-    addParticipant(event);
+    addParticipant(person);
+    toggleModal(person);
     for (let i = 0; i < rsvpInputs.length; i++) {
       rsvpInputs[i].value="";
     }
@@ -115,5 +119,107 @@ const validateForm = (event) => {
 // Step 3: Replace the form button's event listener with a new one that calls validateForm()
 rsvpButton.addEventListener('click', validateForm);
 
-/*** Animations [PLACEHOLDER] [ADDED IN UNIT 8] ***/
+/*** Scroll Animations ***
+  
+  Purpose:
+  - Use this starter code to add scroll animations to your website.
+
+  When To Modify:
+  - [ ] Project 8 (REQUIRED FEATURE)
+  - [ ] Any time after
+***/
+
+// Step 1: Select all elements with the class 'revealable'.
+let revealableContainers = document.querySelectorAll('.revealable');
+
+// Step 2: Write function to reveal elements when they are in view.
+const reveal = () => {
+    for (let i = 0; i < revealableContainers.length; i++) {
+        let current = revealableContainers[i];
+
+        // Get current height of container and window
+        let windowHeight = window.innerHeight;
+        let topOfRevealableContainer = current.getBoundingClientRect().top;
+        let revealDistance = parseInt(getComputedStyle(current).getPropertyValue('--reveal-distance'), 10);
+
+        // If the container is within range, add the 'active' class to reveal
+        if (topOfRevealableContainer < windowHeight - revealDistance) {
+            revealableContainers[i].classList.add('active');
+        }
+        // If the container is not within range, hide it by removing the 'active' class
+        else { 
+            revealableContainers[i].classList.remove('active');
+        }
+    }
+}
+
+// Step 3: Whenever the user scrolls, check if any containers should be revealed
+window.addEventListener('scroll', reveal);
+
+// Stretch feature: 
+const motionButton = document.getElementById('reduce-motion'); //variable to control the Reduce motion button
+
+const reduceMotion = () => {
+  if (document.body.classList.toggle('reduce-motion')) {
+    /* for loop to iterate through the elements that contains the class called revealable */
+    for (let i = 0; i < revealableContainers.length; i++){
+      let current = revealableContainers[i];
+      current.classList.remove('revealable');
+    }
+    motionButton.innerText = 'Activate animations';
+  } else {
+    for (let i = 0; i < revealableContainers.length; i++){
+      let current = revealableContainers[i];
+      current.classList.add('revealable');
+    }
+    motionButton.innerText = 'Reduce Motion';
+  }
+}
+
+motionButton.addEventListener('click', reduceMotion);
+
 /*** Success Modal [PLACEHOLDER] [ADDED IN UNIT 9] ***/
+/*** Modal ***
+  
+  Purpose:
+  - Use this starter code to add a pop-up modal to your website.
+
+  When To Modify:
+  - [ ] Project 9 (REQUIRED FEATURE)
+  - [ ] Project 9 (STRETCH FEATURE)
+  - [ ] Any time after
+***/
+
+// Animation variables
+let rotateFactor = 0;
+let modalImage = document.querySelector('#success-modal img');
+
+// Alternates the image between two angles
+const animateImage = () => {
+    if (rotateFactor === 0) {
+        rotateFactor = -10;
+    } else {
+        rotateFactor = 0;
+    }
+    modalImage.style.transform = `rotate(${rotateFactor}deg)`;
+}
+
+const toggleModal = (person) => {
+    let modal = document.getElementById('success-modal');
+    let modalContent = document.getElementById('modal-text');
+
+    // Show the modal
+    modal.style.display = "flex";
+
+    // Personalized message
+    modalContent.textContent = `🌅 Locked in, ${person.name}! See you and your ${person.ride} at The Sun City Meet when the sun drops down. Roll in by 5:00 PM and represent 915.`;
+
+    // Start the image animation (repeats every 500 ms)
+    const animation = setInterval(animateImage, 500);
+
+    // After 5 seconds: hide the modal and stop the animation
+    setTimeout(() => {
+      modal.style.display = "none";
+      clearInterval(animation);
+    }, 5000);
+}
