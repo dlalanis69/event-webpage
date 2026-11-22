@@ -364,6 +364,15 @@ nav li:nth-last-child(2) {
   opacity: 1;
 }
 
+/* #rsvp is a jump target AND revealable: add the slide distance to the navbar offset */
+#rsvp.revealable {
+  scroll-margin-top: calc(90px + var(--reveal-distance));
+}
+
+#rsvp.active {
+  scroll-margin-top: 90px;
+}
+
 /*** Success Modal  ***
 
   Purpose:
