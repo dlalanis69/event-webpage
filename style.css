@@ -425,7 +425,7 @@ nav li:nth-last-child(2) {
   border-radius: 16px;
 }
 
-.modal-text {
+#modal-text {
   color: #f2eee8;
 }
 
