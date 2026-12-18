@@ -457,6 +457,145 @@ input {
   color: #f2eee8;
 }
 
+/*** Responsive ***
+
+  Purpose:
+  - Rules for small screens: phones and tablets
+    held upright, 768px wide or less
+
+  Order:
+  - Goes after every rule it changes. A media query
+    adds no specificity, so on a tie the later rule
+    wins.
+***/
+@media (max-width: 768px) {
+
+  /* Navbar: links on one row, buttons below */
+  nav {
+    padding: 0 20px;
+  }
+
+  nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 20px;
+    padding: 10px 0;
+  }
+
+  nav a {
+    font-size: 16px;
+  }
+
+  /* Center the buttons instead of pushing right */
+  nav li:nth-last-child(2) {
+    margin-left: 0;
+  }
+
+  /* Taller navbar: start the page lower */
+  body {
+    padding-top: 100px;
+  }
+
+  #about,
+  #schedule,
+  #links,
+  #rsvp {
+    scroll-margin-top: 100px;
+  }
+
+  #rsvp.revealable {
+    scroll-margin-top: calc(100px + var(--reveal-distance));
+  }
+
+  #rsvp.active {
+    scroll-margin-top: 100px;
+  }
+
+  /* Header: image on top, text below */
+  .header-container {
+    flex-direction: column;
+  }
+
+  /* Same (0,2,0) selectors as the 60/40 rules */
+  .header-item:nth-of-type(1),
+  .header-item:nth-of-type(2) {
+    width: 100%;
+  }
+
+  /* Buttons that don't fit move to a new line */
+  .button-row {
+    flex-wrap: wrap;
+  }
+
+  /* Video: full width, 16:9, never wider than 560px */
+  iframe {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    max-width: 560px;
+  }
+
+  /* Schedule: no zigzag, image then text */
+  .schedule-item,
+  .reverse {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .schedule-image,
+  .schedule-text {
+    width: 100%;
+  }
+
+  .schedule-image {
+    height: 250px;
+  }
+
+  .schedule-text {
+    text-align: center;
+  }
+
+  /* RSVP: text, then the list of drivers */
+  .rsvp-container {
+    flex-direction: column;
+  }
+
+  .rsvp-para,
+  .rsvp-participants {
+    width: 100%;
+    padding-right: 0;
+  }
+
+  /* Form: one field per line */
+  .form-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #rsvp-form {
+    display: flex;
+    flex-direction: column;
+  }
+
+  input {
+    margin: 4px 0 12px;
+  }
+
+  /* Links: one card per row */
+  .links-container {
+    flex-direction: column;
+  }
+
+  /* Modal: text above the image, narrower box */
+  .modal-container {
+    flex-direction: column;
+    width: 80%;
+    max-width: 400px;
+    padding: 24px;
+    gap: 16px;
+  }
+}
+
 /* Default light mode style */
 .light-mode {
   background-color: #f2eee8;
