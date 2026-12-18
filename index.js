@@ -92,14 +92,14 @@ const validateForm = (event) => {
   var rsvpInputs = document.getElementById("rsvp-form").elements;
 
   let person = {
-    name: rsvpInputs[0].value,
-    email: rsvpInputs[1].value,
-    ride: rsvpInputs[2].value
+    name: rsvpInputs[0].value.trim(),
+    email: rsvpInputs[1].value.trim(),
+    ride: rsvpInputs[2].value.trim()
   }
   // TODO: Loop through all inputs
   for (let i = 0; i < rsvpInputs.length; i++){
     // TODO: Inside loop, validate the value of each input
-    if (rsvpInputs[i].value.length < 2){ 
+    if (rsvpInputs[i].value.trim().length < 2){ 
       containsErrors = true;
       rsvpInputs[i].classList.add('error');
     } else {
