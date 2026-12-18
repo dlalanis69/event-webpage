@@ -211,6 +211,10 @@ nav li:nth-last-child(2) {
   justify-content: center;
 }
 
+iframe {
+  border: 0;
+}
+
 /* Schedule */
 .schedule-item {
   display: flex;

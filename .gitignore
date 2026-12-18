@@ -2,8 +2,11 @@
 MILESTONE-3.md
 MILESTONE-4.md
 MILESTONE-FEEDBACK.md
+DEMO-FIXES.md
 CLAUDE.md
 color-palette.png
+
+.idea/
 
 # Configuracion local de Claude Code
 .claude/
