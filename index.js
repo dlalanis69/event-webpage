@@ -10,12 +10,14 @@
 
 // Step 1: Select the theme button
 const themeButton = document.getElementById('theme-button');
-// variable to control the text of the button when clicked
 
 // Step 2: Write the callback function
 const toggleLightMode = () => {
     // Write your code here
     // This section will run whenever the button is clicked
+    // toggle() adds 'light-mode' to <body> if it's missing and
+    // removes it if it's there. It returns true when it added it,
+    // so the button then offers the way back: "Dark Mode".
     if (document.body.classList.toggle('light-mode')) {
       themeButton.innerText = 'Dark Mode';
     } else {
@@ -43,27 +45,33 @@ themeButton.addEventListener('click', toggleLightMode);
 
 // Step 1: Add your query for the submit RSVP button here
 const rsvpButton = document.getElementById('rsvp-button');
+// Drivers already listed in the HTML: keep it equal to them
 let count = 3;
 
 const addParticipant = (person) => {
   // Step 2: Write your code to manipulate the DOM here
+  // textContent (not innerHTML) shows what the user typed as
+  // plain text, so nobody can inject HTML or scripts (XSS)
   const newParticipant = document.createElement('p');
   newParticipant.textContent = `🛞 ${person.name} is rolling in with a ${person.ride}.`;
   const div = document.querySelector('.rsvp-participants');
   const counterText = document.getElementById('counter');
+  // Add the new driver above the counter, so the counter stays last
   div.insertBefore(newParticipant, counterText);
   count += 1;
   counterText.textContent =  `🔥 ${count} drivers have RSVP'd to this event!`;
 }
 
 // Step 3: Add a click event listener to the submit RSVP button here
-//link button with rsvp form area 
+// (The RSVP button's listener is in Form Validation below.)
+
+// "Register Your Ride" scrolls down to the RSVP section
 const registerButton = document.getElementById('register-btn');
 registerButton.addEventListener('click', () => {
   document.getElementById('rsvp').scrollIntoView();
 });
 
-//link schedule button with schedule section
+// "View Schedule" scrolls down to the schedule
 const scheduleButton = document.getElementById('view-btn');
 scheduleButton.addEventListener('click', () => {
   document.getElementById('schedule').scrollIntoView();
@@ -87,18 +95,23 @@ scheduleButton.addEventListener('click', () => {
 // Step 2: Write the callback function
 const validateForm = (event) => {
 
+  // Turns true if any field fails a check
   let containsErrors = false;
 
+  // The form's fields in order: name, email, ride. The button
+  // is outside the <form>, so it's not in this list.
   var rsvpInputs = document.getElementById("rsvp-form").elements;
 
+  // Values without spaces at the ends, for the list and the modal
   let person = {
     name: rsvpInputs[0].value.trim(),
     email: rsvpInputs[1].value.trim(),
     ride: rsvpInputs[2].value.trim()
   }
-  // TODO: Loop through all inputs
+  // Loop through all inputs
   for (let i = 0; i < rsvpInputs.length; i++){
-    // TODO: Inside loop, validate the value of each input
+    // Inside loop, validate the value of each input: fewer than
+    // 2 characters (not counting spaces at the ends) = red
     if (rsvpInputs[i].value.trim().length < 2){ 
       containsErrors = true;
       rsvpInputs[i].classList.add('error');
@@ -107,14 +120,18 @@ const validateForm = (event) => {
     }
   }
   
-  // if statement to check if the email contains the @
+  // Stretch: the email must contain an @. Runs after the loop,
+  // which may have just removed the email's red. This only
+  // catches obvious typos ("a@" passes): real validation needs
+  // more checks, or a confirmation email.
   const email = document.getElementById('email');
   if (!email.value.includes('@')) {
       containsErrors = true;
       email.classList.add('error');
   }
     
-  // TODO: If no errors, call addParticipant() and clear fields
+  // If no errors, call addParticipant(), show the modal
+  // and clear the fields for the next person
   if (containsErrors == false){
     addParticipant(person);
     toggleModal(person);
@@ -148,6 +165,8 @@ const reveal = () => {
         // Get current height of container and window
         let windowHeight = window.innerHeight;
         let topOfRevealableContainer = current.getBoundingClientRect().top;
+        // Read the CSS variable --reveal-distance as a number, so
+        // JS and CSS use the same value (150px, or 100px for links)
         let revealDistance = parseInt(getComputedStyle(current).getPropertyValue('--reveal-distance'), 10);
 
         // If the container is within range, add the 'active' class to reveal
@@ -163,20 +182,25 @@ const reveal = () => {
 
 // Step 3: Whenever the user scrolls, check if any containers should be revealed
 window.addEventListener('scroll', reveal);
+// Run once on load: sections already on screen show up
+// without having to scroll
 reveal();
 
-// Stretch feature: 
-const motionButton = document.getElementById('reduce-motion'); //variable to control the Reduce motion button
+// Stretch feature: Reduce Motion button
+const motionButton = document.getElementById('reduce-motion');
 
 const reduceMotion = () => {
+  // 'reduce-motion' on <body> only remembers on/off (no CSS uses it)
   if (document.body.classList.toggle('reduce-motion')) {
-    /* for loop to iterate through the elements that contains the class called revealable */
+    // Remove 'revealable' from every section: without it there's
+    // no opacity 0 and no slide, so they just show, still
     for (let i = 0; i < revealableContainers.length; i++){
       let current = revealableContainers[i];
       current.classList.remove('revealable');
     }
     motionButton.innerText = 'Activate animations';
   } else {
+    // Put the class back, then reveal() shows the ones on screen
     for (let i = 0; i < revealableContainers.length; i++){
       let current = revealableContainers[i];
       current.classList.add('revealable');
@@ -221,10 +245,11 @@ const toggleModal = (person) => {
     // Show the modal
     modal.style.display = "flex";
 
-    // Personalized message
+    // Personalized message (textContent: the name is plain text)
     modalContent.textContent = `🌅 Locked in, ${person.name}! See you and your ${person.ride} at The Sun City Meet when the sun drops down. Roll in by 5:00 PM and represent 915.`;
 
-    // Start the image animation (repeats every 500 ms)
+    // Start the image animation (repeats every 500 ms).
+    // setInterval returns an id; clearInterval uses it to stop.
     const animation = setInterval(animateImage, 500);
 
     // After 5 seconds: hide the modal and stop the animation

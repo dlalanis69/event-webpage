@@ -30,7 +30,10 @@
           <li><a href="#">Home</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#schedule">Schedule</a></li>
-          <li><a href="#links">Links</a></li>          
+          <li><a href="#rsvp">RSVP</a></li>
+          <li><a href="#links">Links</a></li>
+          <!-- Keep the two buttons last: CSS pushes them
+               right with nav li:nth-last-child(2) -->
           <li><button id="reduce-motion">Reduce Motion</button></li>
           <li><button id="theme-button">Light Mode</button></li>
         </ul>
@@ -128,6 +131,7 @@
         </div>
       </div>
           
+      <!-- reverse: image on the right on desktop (zigzag) -->
       <div class="schedule-item reverse revealable">
         <img class="schedule-image" alt="Silver Nissan Skyline GT-R with the hood up, showing a gold engine cover" src="./img/gtr-engine.jpg"/>
         <div class="schedule-text">
@@ -171,11 +175,12 @@
                   <p>🛞 Brian O'Conner is rolling in with a Nissan Skyline GT-R R34.</p>
                   <p>🛞 Dominic Toretto is rolling in with a '70 Dodge Charger.</p>
                   <p>🛞 Han Lue is rolling in with a Mazda RX-7.</p>
+                  <!-- JS adds new drivers above this line and updates the count -->
                   <p id="counter">🔥 3 drivers have RSVP'd to this event!</p>
               </div>
           </div>
               
-          <!--- Sign RSVP Form --->
+          <!-- RSVP form: name, email and ride -->
           <div class="form-container">
               <form id="rsvp-form" title="rsvp-form">
                 <label for="name">Name:</label>
@@ -185,7 +190,8 @@
                 <label for="ride">Ride:</label>
                 <input type="text" id="ride" placeholder="'70 Dodge Charger">
               </form>
-              <!-- Submit button -->
+              <!-- Submit button: outside the <form> on purpose, so
+                   form.elements only holds the 3 inputs -->
               <button id="rsvp-button">Submit RSVP</button>
             </div>      
       </div>
@@ -202,9 +208,11 @@
         - [ ] Any time after
       --> 
 
+        <!-- Hidden by default (CSS). JS shows it for 5 seconds -->
         <div id="success-modal" class="modal">
             <div class="modal-container">
                 <div class="modal-item">
+                    <!-- JS replaces this with a personalized message -->
                     <p id="modal-text">🌅 Locked in! See you at The Sun City Meet when the sun drops down. Roll in by 5:00 PM and represent 915.</p>
                 </div>
                 <div class="modal-item">
@@ -225,7 +233,7 @@
       --> 
       <h2 id="links">Links</h2>
       <div class="links-container revealable">
-        <!-- This <a> block is one link.  Copy and paste all 6 lines to create another link. -->
+        <!-- Each <article> is one link card. Copy all 4 lines to add another. -->
         <article class="block">
           <p class="link-p">Plan your trip to the Sun City. Food, mountains, and views worth the drive.</p>
           <a class="link-button" href="https://visitelpaso.com">Visit El Paso</a>
@@ -243,6 +251,7 @@
           
       <!-- footer [PLACEHOLDER] [ADDED IN UNIT 3] -->
       <!-- script [PLACEHOLDER] [ADDED IN UNIT 5] -->
+      <!-- Last in <body>: the HTML above already exists when the JS runs -->
       <script src="index.js"></script>
 
     </body>

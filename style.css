@@ -5,7 +5,7 @@ body {
   background-color: #0e0f11;
   color: #a8a29a;
   font-family: system-ui, sans-serif;
-  padding-top: 80px;
+  padding-top: 80px; /* room for the fixed navbar */
 }
 
 p {
@@ -22,6 +22,8 @@ a {
   display: inline-block;
 }
 
+/* States in LVHA order (link, visited, hover, active):
+   on a tie, the later rule wins */
 a:link {
   color: #f0a23b;
 }
@@ -100,7 +102,8 @@ nav a:hover {
   color: #f0a23b;
 }
 
-/* Pushes the two nav buttons to the right */
+/* Pushes the two nav buttons to the right:
+   margin-left: auto takes all the free space */
 nav li:nth-last-child(2) {
   margin-left: auto;
 }
@@ -127,7 +130,7 @@ nav li:nth-last-child(2) {
   scroll-margin-top: 90px;
 }
 
-/* Header */
+/* Header: image (60%) and text (40%) side by side */
 .header-container {
   display: flex;
   flex-direction: row;
@@ -204,17 +207,18 @@ nav li:nth-last-child(2) {
   border-radius: 100px;
 }
 
-/* About */
+/* About: the video is centered horizontally */
 #video {
   display: flex;
   justify-content: center;
 }
 
+/* No default border (replaces the old frameborder attribute) */
 iframe {
   border: 0;
 }
 
-/* Schedule */
+/* Schedule: image and text side by side */
 .schedule-item {
   display: flex;
   align-items: center;
@@ -223,6 +227,7 @@ iframe {
   border-bottom: 1px dashed #c9a27e;
 }
 
+/* Middle item: image on the right (zigzag) */
 .reverse {
   flex-direction: row-reverse;
 }
@@ -246,7 +251,7 @@ iframe {
   font-size: large;
 }
 
-/* Links section */
+/* Links section: three cards side by side */
 .links-container {
   display: flex;
   gap: 32px;
@@ -268,6 +273,8 @@ iframe {
 
 .link-button {
   align-self: center;
+  /* auto pushes the button to the bottom of its card,
+     so the 3 buttons line up */
   margin-top: auto;
   background-color: #f0a23b;
   padding: 12px 28px;
@@ -281,6 +288,7 @@ iframe {
   color: #0e0f11;
 }
 
+/* Visited link buttons turn into outline buttons */
 .link-button:visited,
 .link-button:active {
   background-color: transparent;
@@ -365,8 +373,8 @@ input {
 ***/
 
 .revealable {
-  --reveal-distance: 150px; /* CSS Variable */
-  scroll-margin-top: var(--reveal-distance);
+  --reveal-distance: 150px; /* CSS variable: slide distance, JS reads it too */
+  scroll-margin-top: var(--reveal-distance); /* room for the slide after a jump */
   opacity: 0;
   transition: all 2s ease;
   position: relative;
@@ -409,7 +417,7 @@ input {
   position: fixed; /* modal cannot move around the screen */
   z-index: 20;      /* modal appears above other elements */
 
-  /* TODO: Make the modal fill the entire screen */
+  /* Make the modal fill the entire screen */
   left: 0;
   top: 0;
   width: 100%;
@@ -419,7 +427,7 @@ input {
   background-color: rgba(0,0,0,0.4); /* 40% opacity black */
 
   /* Flexbox settings for modal */
-  /* These won't apply until we update "display:" from "hidden" to "flex" in our JS */
+  /* These won't apply until we update "display:" from "none" to "flex" in our JS */
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -432,7 +440,7 @@ input {
 
   /* Customize modal style here */
   background-color: #1f3a5f;
-  color: black;
+  color: black; /* not visible: #modal-text sets the text color */
   text-align: center;
   font-size: 1rem;
   border-radius: 24px;
@@ -596,6 +604,15 @@ input {
   }
 }
 
+/*** Light Mode ***
+
+  - The theme button (JS) toggles .light-mode on <body>
+  - Goes LAST in the file: on a specificity tie
+    (e.g. .light-mode h3 vs .schedule-text h3, both
+    0,1,1) the later rule wins
+  - Elements with their own color need their own rule
+***/
+
 /* Default light mode style */
 .light-mode {
   background-color: #f2eee8;
@@ -611,6 +628,8 @@ input {
   color: #0e0f11;
 }
 
+/* Section titles flip to a dark pill. They're ids (1,0,0),
+   so it takes .light-mode + id (1,1,0) to beat them */
 .light-mode #about,
 .light-mode #schedule,
 .light-mode #links {
@@ -618,10 +637,12 @@ input {
   color: #f2eee8;
 }
 
+/* Outline button: dark text on the light page */
 .light-mode #view-btn {
   color: #0e0f11;
 }
 
+/* Visited link buttons are transparent: dark text */
 .light-mode .link-button:visited,
 .light-mode .link-button:active {
   color: #0e0f11;
