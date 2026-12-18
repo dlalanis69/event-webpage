@@ -48,7 +48,7 @@ let count = 3;
 const addParticipant = (person) => {
   // Step 2: Write your code to manipulate the DOM here
   const newParticipant = document.createElement('p');
-  newParticipant.textContent = `🛞 ${person.name} is rolling with a ${person.ride}.`;
+  newParticipant.textContent = `🛞 ${person.name} is rolling in with a ${person.ride}.`;
   const div = document.querySelector('.rsvp-participants');
   const counterText = document.getElementById('counter');
   div.insertBefore(newParticipant, counterText);
@@ -106,6 +106,14 @@ const validateForm = (event) => {
       rsvpInputs[i].classList.remove('error');
     }
   }
+  
+  // if statement to check if the email contains the @
+  const email = document.getElementById('email');
+  if (!email.value.includes('@')) {
+      containsErrors = true;
+      email.classList.add('error');
+  }
+    
   // TODO: If no errors, call addParticipant() and clear fields
   if (containsErrors == false){
     addParticipant(person);
